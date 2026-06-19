@@ -182,6 +182,41 @@
             color: #000000 !important;
             -webkit-text-fill-color: #000000 !important;
         }
+
+        /* Сохраняем видимость картинок и иконок */
+        html.bvi-active img {
+            background-color: transparent !important;
+        }
+
+        /* Сохраняем иконку MAX */
+        html.bvi-active .social-link span[style],
+        html.bvi-active a[aria-label="MAX"] span[style] {
+            background-image: url('https://maxicons.ru/icons/Max_logo_black.svg') !important;
+            opacity: 0.8 !important;
+        }
+
+        /* Скрываем фоновые свечения в footer */
+        html.bvi-active footer .absolute {
+            display: none !important;
+        }
+
+        /* Гамбургер-меню: полоски должны оставаться чёрными в BVI */
+        html.bvi-active .mob-bar {
+            background-color: #000000 !important;
+        }
+        html.bvi-active .mob-bar[style*="opacity: 0"] {
+            opacity: 0 !important;
+            background-color: transparent !important;
+        }
+
+        /* Фикс длинного заголовка "ИСП" в BVI-режиме только для десктопа */
+        @media (min-width: 1024px) {
+            html.bvi-active .bvi-desktop-title-fix {
+                font-size: 1.25rem !important;
+                word-break: break-word;
+                line-height: 1.4 !important;
+            }
+        }
     </style>
 </head>
 
@@ -199,27 +234,35 @@
                 </div>
 
                 <nav class="hidden md:flex space-x-8">
-                    <a href="index.html"
-                        class="text-[#222494] font-extrabold border-b-2 border-[#ff9f4d] pb-1 tracking-wide">Главная
-                        страница</a>
-                    <a href="gallery.html"
-                        class="text-gray-600 hover:text-[#222494] transition-colors font-medium tracking-wide">Галерея</a>
-                    <a href="feedback.html"
-                        class="text-gray-600 hover:text-[#222494] transition-colors font-medium tracking-wide">Обратная
-                        связь</a>
-                    <a href="contacts.html"
-                        class="text-gray-600 hover:text-[#222494] transition-colors font-medium tracking-wide">Контакты</a>
+                    <a href="index.html" class="text-[#222494] font-extrabold border-b-2 border-[#ff9f4d] pb-1 tracking-wide">Главная страница</a>
+                    <a href="gallery.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium tracking-wide">Галерея</a>
+                    <a href="feedback.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium tracking-wide">Обратная связь</a>
+                    <a href="contacts.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium tracking-wide">Контакты</a>
                 </nav>
 
-                <div class="flex-shrink-0">
-                    <button id="bvi-toggle"
-                        class="flex items-center text-gray-700 hover:text-[#222494] transition-colors font-semibold bg-gray-50 hover:bg-[#222494]/10 px-4 py-2 rounded-lg border border-gray-200 cursor-pointer">
-                        <i class="fa-solid fa-eye text-xl mr-2 text-[#222494]"></i>
-                        <span id="bvi-text" class="text-sm">ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ</span>
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <button id="bvi-toggle" class="flex items-center text-gray-700 hover:text-[#222494] transition-colors font-semibold bg-gray-50 hover:bg-[#222494]/10 px-3 py-2 rounded-lg border border-gray-200 cursor-pointer">
+                        <i class="fa-solid fa-eye text-xl text-[#222494]"></i>
+                        <span id="bvi-text" class="text-sm hidden lg:inline ml-2">ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ</span>
+                    </button>
+                    <!-- Кнопка мобильного меню -->
+                    <button id="mob-menu-btn" class="md:hidden flex flex-col items-center justify-center gap-1.5 w-10 h-10 rounded-lg hover:bg-gray-100 transition-colors border border-gray-200" aria-label="Открыть меню">
+                        <span class="mob-bar w-5 h-0.5 bg-gray-700 rounded block transition-all duration-300 origin-center"></span>
+                        <span class="mob-bar w-5 h-0.5 bg-gray-700 rounded block transition-all duration-300"></span>
+                        <span class="mob-bar w-5 h-0.5 bg-gray-700 rounded block transition-all duration-300 origin-center"></span>
                     </button>
                 </div>
 
             </div>
+        </div>
+        <!-- Мобильное меню -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
+            <nav class="max-w-[1400px] mx-auto px-4 py-2 flex flex-col">
+                <a href="index.html" class="text-[#222494] font-extrabold py-3 border-b border-gray-100 flex items-center gap-3"><i class="fa-solid fa-house text-xs"></i> Главная страница</a>
+                <a href="gallery.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium py-3 border-b border-gray-100 flex items-center gap-3"><i class="fa-solid fa-images text-xs text-gray-400"></i> Галерея</a>
+                <a href="feedback.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium py-3 border-b border-gray-100 flex items-center gap-3"><i class="fa-solid fa-message text-xs text-gray-400"></i> Обратная связь</a>
+                <a href="contacts.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium py-3 flex items-center gap-3"><i class="fa-solid fa-location-dot text-xs text-gray-400"></i> Контакты</a>
+            </nav>
         </div>
     </header>
     <!-- =========== КОНЕЦ ШАПКИ =========== -->
@@ -227,7 +270,7 @@
 
     <!-- =========== 3. ГЛАВНЫЙ БАННЕР (КАРУСЕЛЬ) =========== -->
     <main>
-        <div id="hero" class="relative w-full min-h-[65vh] overflow-hidden flex items-center">
+        <div id="hero" class="relative w-full min-h-[50vh] md:min-h-[65vh] overflow-hidden flex items-center">
             <!-- Анимированный Mesh-градиент с эффектом матового стекла -->
             <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
                 <div class="mesh-orb mesh-blue"></div>
@@ -242,24 +285,23 @@
             <!-- СЛАЙД 1 -->
             <div class="carousel-slide absolute inset-0 flex items-center" data-index="0">
                 <div
-                    class="max-w-[1400px] w-full mx-auto px-4 sm:px-12 relative z-10 flex flex-col-reverse md:flex-row items-center justify-between gap-10">
-                    <div class="w-full md:w-1/2 flex justify-center md:justify-start">
-                        <!-- ЗДЕСЬ МЕНЯЕТСЯ РАЗМЕР: lg:w-[600px] lg:h-[600px] - для десктопа, w-72 h-72 - для телефонов -->
+                    class="max-w-[1400px] w-full mx-auto px-4 sm:px-12 relative z-10 flex flex-col-reverse md:flex-row items-center justify-between gap-6 md:gap-10">
+                    <div class="hidden md:flex w-full md:w-1/2 justify-center md:justify-start">
                         <div class="w-72 h-72 lg:w-[1300px] lg:h-[1300px] flex items-center justify-center relative">
                             <img src="cat.png" alt="Кот РУК"
                                 class="w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                         </div>
                     </div>
-                    <div class="w-full md:w-1/2 text-center md:text-left pt-10 md:pt-0 slide-text">
+                    <div class="w-full md:w-1/2 text-center md:text-left pt-6 md:pt-0 slide-text">
                         <h1
-                            class="text-5xl lg:text-7xl font-black uppercase tracking-tighter mb-4 leading-[1.1] text-white drop-shadow-lg">
+                            class="text-3xl sm:text-4xl lg:text-7xl font-black uppercase tracking-tighter mb-3 md:mb-4 leading-[1.1] text-white drop-shadow-lg">
                             Входим в топ-20 вузов
                             <br><span class="text-[#FF9F4D]">Страны</span>
                         </h1>
-                        <p class="text-xl lg:text-2xl font-bold text-white/80 uppercase tracking-widest mb-10">Учись с
+                        <p class="text-base sm:text-lg lg:text-2xl font-bold text-white/80 uppercase tracking-widest mb-6 md:mb-10">Учись с
                             лучшими</p>
                         <a href="#"
-                            class="inline-block btn-accent font-bold text-sm lg:text-lg uppercase tracking-wider px-12 py-5 rounded-xl">Подать
+                            class="inline-block btn-accent font-bold text-sm lg:text-lg uppercase tracking-wider px-8 sm:px-12 py-4 sm:py-5 rounded-xl">Подать
                             документы</a>
                     </div>
                 </div>
@@ -268,25 +310,24 @@
             <!-- СЛАЙД 2 -->
             <div class="carousel-slide absolute inset-0 flex items-center" data-index="1">
                 <div
-                    class="max-w-[1400px] w-full mx-auto px-4 sm:px-12 relative z-10 flex flex-col-reverse md:flex-row items-center justify-between gap-10">
-                    <div class="w-full md:w-1/2 flex justify-center md:justify-start">
-                        <!-- Место под фото 2 -->
+                    class="max-w-[1400px] w-full mx-auto px-4 sm:px-12 relative z-10 flex flex-col-reverse md:flex-row items-center justify-between gap-6 md:gap-10">
+                    <div class="hidden md:flex w-full md:w-1/2 justify-center md:justify-start">
                         <div
                             class="w-64 h-64 lg:w-[430px] lg:h-[430px] bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden flex items-center justify-center relative">
                             <img src="modern_education.png" alt="Современное образование"
                                 class="w-full h-full object-cover">
                         </div>
                     </div>
-                    <div class="w-full md:w-1/2 text-center md:text-left pt-10 md:pt-0 slide-text">
+                    <div class="w-full md:w-1/2 text-center md:text-left pt-6 md:pt-0 slide-text">
                         <h1
-                            class="text-5xl lg:text-7xl font-black uppercase tracking-tighter mb-4 leading-[1.1] text-white drop-shadow-lg">
+                            class="text-3xl sm:text-4xl lg:text-7xl font-black uppercase tracking-tighter mb-3 md:mb-4 leading-[1.1] text-white drop-shadow-lg">
                             Современное
                             <br><span class="text-[#FF9F4D]">Образование</span>
                         </h1>
-                        <p class="text-xl lg:text-2xl font-bold text-white/80 uppercase tracking-widest mb-10">
+                        <p class="text-base sm:text-lg lg:text-2xl font-bold text-white/80 uppercase tracking-widest mb-6 md:mb-10">
                             Технологии и знания</p>
                         <a href="#"
-                            class="inline-block btn-accent font-bold text-sm lg:text-lg uppercase tracking-wider px-12 py-5 rounded-xl">Узнать
+                            class="inline-block btn-accent font-bold text-sm lg:text-lg uppercase tracking-wider px-8 sm:px-12 py-4 sm:py-5 rounded-xl">Узнать
                             больше</a>
                     </div>
                 </div>
@@ -295,31 +336,30 @@
             <!-- СЛАЙД 3 -->
             <div class="carousel-slide absolute inset-0 flex items-center" data-index="2">
                 <div
-                    class="max-w-[1400px] w-full mx-auto px-4 sm:px-12 relative z-10 flex flex-col-reverse md:flex-row items-center justify-between gap-10">
-                    <div class="w-full md:w-1/2 flex justify-center md:justify-start">
-                        <!-- Место под фото 3 -->
+                    class="max-w-[1400px] w-full mx-auto px-4 sm:px-12 relative z-10 flex flex-col-reverse md:flex-row items-center justify-between gap-6 md:gap-10">
+                    <div class="hidden md:flex w-full md:w-1/2 justify-center md:justify-start">
                         <div
                             class="w-64 h-64 lg:w-[430px] lg:h-[430px] bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden flex items-center justify-center relative">
                             <img src="career_success.png" alt="Карьера и практика" class="w-full h-full object-cover">
                         </div>
                     </div>
-                    <div class="w-full md:w-1/2 text-center md:text-left pt-10 md:pt-0 slide-text">
+                    <div class="w-full md:w-1/2 text-center md:text-left pt-6 md:pt-0 slide-text">
                         <h1
-                            class="text-5xl lg:text-7xl font-black uppercase tracking-tighter mb-4 leading-[1.1] text-white drop-shadow-lg">
+                            class="text-3xl sm:text-4xl lg:text-7xl font-black uppercase tracking-tighter mb-3 md:mb-4 leading-[1.1] text-white drop-shadow-lg">
                             Твоя карьера
                             <br><span class="text-[#FF9F4D]">Начинается здесь</span>
                         </h1>
-                        <p class="text-xl lg:text-2xl font-bold text-white/80 uppercase tracking-widest mb-10">Практика
+                        <p class="text-base sm:text-lg lg:text-2xl font-bold text-white/80 uppercase tracking-widest mb-6 md:mb-10">Практика
                             с первого курса</p>
                         <a href="contacts.html"
-                            class="inline-block btn-accent font-bold text-sm lg:text-lg uppercase tracking-wider px-12 py-5 rounded-xl">Контакты</a>
+                            class="inline-block btn-accent font-bold text-sm lg:text-lg uppercase tracking-wider px-8 sm:px-12 py-4 sm:py-5 rounded-xl">Контакты</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Стрелка влево -->
+            <!-- Стрелка влево (скрыта на мобильных) -->
             <button id="btn-prev"
-                class="absolute left-5 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border-2 border-white/40 bg-white/10 backdrop-blur-sm hover:bg-white/25 hover:border-white transition-all duration-300 flex items-center justify-center group"
+                class="absolute left-5 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border-2 border-white/40 bg-white/10 backdrop-blur-sm hover:bg-white/25 hover:border-white transition-all duration-300 hidden md:flex items-center justify-center group"
                 style="z-index: 22;">
                 <svg class="w-5 h-5 text-white group-hover:scale-110 transition-transform" fill="none"
                     stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -327,9 +367,9 @@
                 </svg>
             </button>
 
-            <!-- Стрелка вправо -->
+            <!-- Стрелка вправо (скрыта на мобильных) -->
             <button id="btn-next"
-                class="absolute right-5 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border-2 border-white/40 bg-white/10 backdrop-blur-sm hover:bg-white/25 hover:border-white transition-all duration-300 flex items-center justify-center group"
+                class="absolute right-5 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border-2 border-white/40 bg-white/10 backdrop-blur-sm hover:bg-white/25 hover:border-white transition-all duration-300 hidden md:flex items-center justify-center group"
                 style="z-index: 22;">
                 <svg class="w-5 h-5 text-white group-hover:scale-110 transition-transform" fill="none"
                     stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -454,7 +494,7 @@
                                 class="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center text-white group-hover:bg-[#FF9F4D] transition-colors duration-300">
                                 <i class="fa-solid fa-handshake text-2xl"></i>
                             </div>
-                            <h3 class="text-2xl font-bold text-white uppercase tracking-tight">Трудоустройство</h3>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white uppercase tracking-tight">Трудоустройство</h3>
                         </div>
                         <p class="text-white/70 font-medium leading-relaxed relative z-10 flex-1">Мы активно
                             сотрудничаем с корпорациями, обеспечивая студентов реальной практикой уже с первого курса.
@@ -519,8 +559,8 @@
                     <div class="mt-auto relative z-10">
                         <div class="text-sm font-bold text-[#FF9F4D] uppercase tracking-wider mb-3">09.02.07</div>
                         <h3
-                            class="text-2xl sm:text-3xl font-black text-gray-900 mb-4 leading-tight group-hover:text-[#222494] transition-colors">
-                            Информационные <br>системы и программирование</h3>
+                            class="text-xl sm:text-2xl lg:text-3xl font-black text-gray-900 mb-4 leading-tight group-hover:text-[#222494] transition-colors bvi-desktop-title-fix">
+                            Информационные системы и программирование</h3>
                         <p class="text-gray-500 font-medium leading-relaxed mb-8">Разработка софта, веб-дизайн,
                             управление базами данных и создание IT-продуктов.</p>
 
@@ -626,6 +666,371 @@
         </div>
     </section>
 
+    <!-- =========== 6. НОВОСТИ И АНОНСЫ =========== -->
+    <section class="py-24 bg-white relative overflow-hidden">
+        <!-- Декоративные фоновые элементы (идентично стилю секции программ) -->
+        <div class="absolute top-0 left-0 w-[700px] h-[700px] bg-[#222494]/4 rounded-full blur-[120px] -ml-80 -mt-80 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#D883FF]/4 rounded-full blur-[100px] -mr-40 -mb-40 pointer-events-none"></div>
+
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+            <!-- Заголовок секции -->
+            <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
+                <div>
+                    <p class="text-[#FF9F4D] font-bold uppercase tracking-[0.25em] text-sm mb-4">Актуально</p>
+                    <h2 class="text-4xl lg:text-5xl xl:text-6xl font-black text-[#222494] tracking-tight uppercase leading-[1.1]">
+                        Новости и<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#222494] to-[#D883FF]">анонсы</span>
+                    </h2>
+                </div>
+                <a href="https://ruk.ac.ru/news/" target="_blank" rel="noopener"
+                    class="inline-flex items-center justify-center gap-3 bg-gray-50 hover:bg-[#222494] text-gray-800 hover:text-white px-8 py-4 rounded-xl font-bold transition-all duration-300 border border-gray-200 hover:border-transparent shadow-sm group self-start md:self-auto">
+                    <span>Все новости</span>
+                    <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <!-- Сетка новостей: 1 большая + 3 маленьких -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6 lg:gap-8">
+
+                <!-- ГЛАВНАЯ НОВОСТЬ (большая карточка слева) -->
+                <a href="https://ruk.ac.ru/news/" target="_blank" rel="noopener"
+                    class="group relative bg-[#0b0c2a] rounded-[2rem] overflow-hidden min-h-[420px] flex flex-col justify-end shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer">
+                    <!-- Фоновый градиент-орб -->
+                    <div class="absolute inset-0 pointer-events-none">
+                        <div class="absolute w-[60%] h-[60%] bg-[#222494] rounded-full blur-[120px] opacity-60 -top-10 -left-10"></div>
+                        <div class="absolute w-[40%] h-[40%] bg-[#8B0080] rounded-full blur-[100px] opacity-50 bottom-0 right-0"></div>
+                    </div>
+                    <!-- Бейдж категории -->
+                    <div class="absolute top-6 left-6 z-10">
+                        <span class="bg-[#FF9F4D] text-white text-xs font-black uppercase tracking-wider px-4 py-1.5 rounded-full">
+                            📅 Анонс
+                        </span>
+                    </div>
+                    <!-- Дата -->
+                    <div class="absolute top-6 right-6 z-10">
+                        <span class="bg-white/10 backdrop-blur-sm border border-white/20 text-white/80 text-xs font-semibold px-3 py-1.5 rounded-full">
+                            15 июня 2026
+                        </span>
+                    </div>
+                    <!-- Контент -->
+                    <div class="relative z-10 p-8 sm:p-10">
+                        <h3 class="text-2xl sm:text-3xl font-black text-white leading-tight mb-4 group-hover:text-[#FF9F4D] transition-colors duration-300">
+                            День открытых дверей — лето 2026
+                        </h3>
+                        <p class="text-white/70 font-medium leading-relaxed mb-6 max-w-lg">
+                            Приходи на День открытых дверей Российского университета кооперации! Познакомься с преподавателями, узнай об условиях поступления и посети настоящие занятия. Будущее начинается здесь.
+                        </p>
+                        <div class="inline-flex items-center gap-2 text-[#FF9F4D] font-bold text-sm uppercase tracking-wide group-hover:gap-4 transition-all duration-300">
+                            <span>Подробнее</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- ПРАВЫЙ СТОЛБЕЦ: 3 маленьких карточки -->
+                <div class="flex flex-col gap-5">
+
+                    <!-- Новость 2 -->
+                    <a href="https://ruk.ac.ru/news/" target="_blank" rel="noopener"
+                        class="group bg-gray-50 hover:bg-white rounded-[1.5rem] p-6 border border-gray-100 hover:border-[#D883FF]/40 shadow-sm hover:shadow-xl hover:shadow-[#D883FF]/10 transition-all duration-400 flex gap-5 items-start">
+                        <div class="w-12 h-12 bg-[#D883FF]/10 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#D883FF] group-hover:scale-110 transition-all duration-300">
+                            <i class="fa-solid fa-trophy text-[#D883FF] group-hover:text-white text-lg transition-colors duration-300"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-[#D883FF] text-xs font-black uppercase tracking-wider">Достижения</span>
+                                <span class="text-gray-400 text-xs font-medium">· 8 июня 2026</span>
+                            </div>
+                            <h3 class="font-black text-gray-900 text-base leading-tight mb-1 group-hover:text-[#222494] transition-colors">
+                                Студенты РУК победили на Всероссийском хакатоне по финтеху
+                            </h3>
+                            <p class="text-gray-500 text-sm font-medium line-clamp-2">
+                                Команда студентов кафедры ИТ заняла 1-е место в соревновании среди 200 вузов страны.
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Новость 3 -->
+                    <a href="https://ruk.ac.ru/news/" target="_blank" rel="noopener"
+                        class="group bg-gray-50 hover:bg-white rounded-[1.5rem] p-6 border border-gray-100 hover:border-[#222494]/30 shadow-sm hover:shadow-xl hover:shadow-[#222494]/10 transition-all duration-400 flex gap-5 items-start">
+                        <div class="w-12 h-12 bg-[#222494]/8 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#222494] group-hover:scale-110 transition-all duration-300">
+                            <i class="fa-solid fa-file-signature text-[#222494] group-hover:text-white text-lg transition-colors duration-300"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-[#222494] text-xs font-black uppercase tracking-wider">Поступление</span>
+                                <span class="text-gray-400 text-xs font-medium">· 1 июня 2026</span>
+                            </div>
+                            <h3 class="font-black text-gray-900 text-base leading-tight mb-1 group-hover:text-[#222494] transition-colors">
+                                Начало приёма документов на 2026 учебный год
+                            </h3>
+                            <p class="text-gray-500 text-sm font-medium line-clamp-2">
+                                Приёмная комиссия РУК открыла приём заявлений. Подай документы онлайн или лично в Мытищах.
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Новость 4 -->
+                    <a href="https://ruk.ac.ru/news/" target="_blank" rel="noopener"
+                        class="group bg-gray-50 hover:bg-white rounded-[1.5rem] p-6 border border-gray-100 hover:border-[#FF9F4D]/40 shadow-sm hover:shadow-xl hover:shadow-[#FF9F4D]/10 transition-all duration-400 flex gap-5 items-start">
+                        <div class="w-12 h-12 bg-[#FF9F4D]/10 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#FF9F4D] group-hover:scale-110 transition-all duration-300">
+                            <i class="fa-solid fa-handshake text-[#FF9F4D] group-hover:text-white text-lg transition-colors duration-300"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-[#FF9F4D] text-xs font-black uppercase tracking-wider">Партнёрство</span>
+                                <span class="text-gray-400 text-xs font-medium">· 25 мая 2026</span>
+                            </div>
+                            <h3 class="font-black text-gray-900 text-base leading-tight mb-1 group-hover:text-[#222494] transition-colors">
+                                РУК подписал соглашение о практике со Сбербанком
+                            </h3>
+                            <p class="text-gray-500 text-sm font-medium line-clamp-2">
+                                Новый договор откроет студентам возможности стажировки в крупнейшем банке страны.
+                            </p>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- =========== КОНЕЦ НОВОСТЕЙ =========== -->
+
+    <!-- =========== 7. УНИВЕРСИТЕТ В ЦИФРАХ =========== -->
+    <section id="stats-section" class="py-24 bg-[#0b0c2a] relative overflow-hidden">
+        <!-- Фоновые декоративные орбы (стиль hero) -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute w-[50vw] h-[50vw] bg-[#222494] rounded-full blur-[140px] opacity-50 -top-1/4 -left-1/4"></div>
+            <div class="absolute w-[40vw] h-[40vw] bg-[#8B0080] rounded-full blur-[120px] opacity-40 -bottom-1/4 -right-1/4"></div>
+            <div class="absolute w-[30vw] h-[30vw] bg-[#D883FF] rounded-full blur-[120px] opacity-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+        </div>
+
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+            <!-- Заголовок -->
+            <div class="text-center mb-16">
+                <p class="text-[#FF9F4D] font-bold uppercase tracking-[0.25em] text-sm mb-4">РУК в фактах</p>
+                <h2 class="text-4xl lg:text-5xl xl:text-6xl font-black text-white tracking-tight uppercase leading-[1.1]">
+                    Университет <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF9F4D] to-[#D883FF]">в цифрах</span>
+                </h2>
+            </div>
+
+            <!-- Сетка цифр: 3 большие + 3 маленькие -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+                <!-- Карточка 1: История -->
+                <div class="stat-card group relative bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 hover:border-[#FF9F4D]/40 rounded-[2rem] p-8 sm:p-10 transition-all duration-500 overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-40 h-40 bg-[#FF9F4D]/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+                    <div class="w-16 h-16 bg-[#FF9F4D]/15 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[#FF9F4D] transition-colors duration-300 relative z-10">
+                        <i class="fa-solid fa-landmark text-2xl text-[#FF9F4D] group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-end gap-1 mb-2">
+                            <span class="stat-number text-6xl sm:text-7xl font-black text-white leading-none" data-target="110" data-suffix="+">0</span>
+                        </div>
+                        <p class="text-white/50 text-xs font-bold uppercase tracking-widest mb-1">лет</p>
+                        <h3 class="text-xl font-black text-white">Богатая история</h3>
+                        <p class="text-white/60 text-sm font-medium mt-2 leading-relaxed">Основан в 1912 году — один из старейших экономических университетов России.</p>
+                    </div>
+                </div>
+
+                <!-- Карточка 2: Студенты -->
+                <div class="stat-card group relative bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 hover:border-[#D883FF]/40 rounded-[2rem] p-8 sm:p-10 transition-all duration-500 overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-40 h-40 bg-[#D883FF]/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+                    <div class="w-16 h-16 bg-[#D883FF]/15 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[#D883FF] transition-colors duration-300 relative z-10">
+                        <i class="fa-solid fa-users text-2xl text-[#D883FF] group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-end gap-1 mb-2">
+                            <span class="stat-number text-6xl sm:text-7xl font-black text-white leading-none" data-target="10000" data-suffix="+">0</span>
+                        </div>
+                        <p class="text-white/50 text-xs font-bold uppercase tracking-widest mb-1">студентов</p>
+                        <h3 class="text-xl font-black text-white">Большое сообщество</h3>
+                        <p class="text-white/60 text-sm font-medium mt-2 leading-relaxed">Студенты со всей России и стран СНГ объединены в одном кампусе в Подмосковье.</p>
+                    </div>
+                </div>
+
+                <!-- Карточка 3: Трудоустройство -->
+                <div class="stat-card group relative bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 hover:border-[#222494]/60 rounded-[2rem] p-8 sm:p-10 transition-all duration-500 overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-40 h-40 bg-[#222494]/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+                    <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[#4a4fcf] transition-colors duration-300 relative z-10">
+                        <i class="fa-solid fa-briefcase text-2xl text-white/70 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-end gap-1 mb-2">
+                            <span class="stat-number text-6xl sm:text-7xl font-black text-white leading-none" data-target="90" data-suffix="%">0</span>
+                        </div>
+                        <p class="text-white/50 text-xs font-bold uppercase tracking-widest mb-1">выпускников</p>
+                        <h3 class="text-xl font-black text-white">Трудоустроены</h3>
+                        <p class="text-white/60 text-sm font-medium mt-2 leading-relaxed">90% выпускников РУК находят работу по специальности в течение первого года.</p>
+                    </div>
+                </div>
+
+                <!-- Карточка 4: Специальности -->
+                <div class="stat-card group relative bg-[#FF9F4D]/10 hover:bg-[#FF9F4D]/15 backdrop-blur-sm border border-[#FF9F4D]/20 hover:border-[#FF9F4D]/50 rounded-[2rem] p-8 sm:p-10 transition-all duration-500 overflow-hidden">
+                    <div class="absolute -left-8 -bottom-8 w-36 h-36 bg-[#FF9F4D]/15 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
+                    <div class="w-16 h-16 bg-[#FF9F4D]/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[#FF9F4D] transition-colors duration-300 relative z-10">
+                        <i class="fa-solid fa-graduation-cap text-2xl text-[#FF9F4D] group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-end gap-1 mb-2">
+                            <span class="stat-number text-6xl sm:text-7xl font-black text-white leading-none" data-target="25" data-suffix="+">0</span>
+                        </div>
+                        <p class="text-white/50 text-xs font-bold uppercase tracking-widest mb-1">специальностей</p>
+                        <h3 class="text-xl font-black text-white">Программ обучения</h3>
+                        <p class="text-white/60 text-sm font-medium mt-2 leading-relaxed">СПО и ВО: от IT и экономики до юриспруденции и торгового дела.</p>
+                    </div>
+                </div>
+
+                <!-- Карточка 5: Филиалы -->
+                <div class="stat-card group relative bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 hover:border-[#D883FF]/40 rounded-[2rem] p-8 sm:p-10 transition-all duration-500 overflow-hidden">
+                    <div class="absolute -left-8 -bottom-8 w-36 h-36 bg-[#D883FF]/10 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
+                    <div class="w-16 h-16 bg-[#D883FF]/15 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[#D883FF] transition-colors duration-300 relative z-10">
+                        <i class="fa-solid fa-map-location-dot text-2xl text-[#D883FF] group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-end gap-1 mb-2">
+                            <span class="stat-number text-6xl sm:text-7xl font-black text-white leading-none" data-target="32" data-suffix="">0</span>
+                        </div>
+                        <p class="text-white/50 text-xs font-bold uppercase tracking-widest mb-1">региона</p>
+                        <h3 class="text-xl font-black text-white">Представительства</h3>
+                        <p class="text-white/60 text-sm font-medium mt-2 leading-relaxed">Филиалы и представительства РУК расположены по всей территории России.</p>
+                    </div>
+                </div>
+
+                <!-- Карточка 6: Партнёры -->
+                <div class="stat-card group relative bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 hover:border-[#FF9F4D]/40 rounded-[2rem] p-8 sm:p-10 transition-all duration-500 overflow-hidden">
+                    <div class="absolute -left-8 -bottom-8 w-36 h-36 bg-[#FF9F4D]/10 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
+                    <div class="w-16 h-16 bg-[#FF9F4D]/15 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[#FF9F4D] transition-colors duration-300 relative z-10">
+                        <i class="fa-solid fa-handshake text-2xl text-[#FF9F4D] group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-end gap-1 mb-2">
+                            <span class="stat-number text-6xl sm:text-7xl font-black text-white leading-none" data-target="150" data-suffix="+">0</span>
+                        </div>
+                        <p class="text-white/50 text-xs font-bold uppercase tracking-widest mb-1">компаний</p>
+                        <h3 class="text-xl font-black text-white">Партнёры-работодатели</h3>
+                        <p class="text-white/60 text-sm font-medium mt-2 leading-relaxed">Ведущие работодатели России принимают студентов РУК на практику и стажировки.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- =========== КОНЕЦ ЦИФР =========== -->
+
+    <!-- =========== 8. СТУДЕНЧЕСКАЯ ЖИЗНЬ (ТИЗЕР) =========== -->
+    <section class="py-24 bg-gray-50 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-[#D883FF]/5 rounded-full blur-[100px] -mr-60 -mt-60 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#222494]/5 rounded-full blur-[80px] -ml-40 -mb-40 pointer-events-none"></div>
+
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+                <!-- ЛЕВАЯ ЧАСТЬ: Текст + кнопка -->
+                <div>
+                    <p class="text-[#FF9F4D] font-bold uppercase tracking-[0.25em] text-sm mb-4">Наш университет</p>
+                    <h2 class="text-4xl lg:text-5xl xl:text-6xl font-black text-[#222494] tracking-tight uppercase leading-[1.1] mb-6">
+                        Студенческая<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#222494] to-[#D883FF]">жизнь</span>
+                    </h2>
+                    <p class="text-gray-500 text-lg font-medium leading-relaxed mb-8 max-w-lg">
+                        Учёба — это только часть студенческой жизни. В РУК тебя ждут яркие события, спортивные соревнования, творческие фестивали и дружное сообщество единомышленников.
+                    </p>
+
+                    <!-- Список преимуществ -->
+                    <div class="space-y-4 mb-10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-[#222494]/8 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-music text-[#222494] text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 font-semibold">Творческие кружки и культурные мероприятия</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-[#D883FF]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-dumbbell text-[#D883FF] text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 font-semibold">Спортивные секции и сборные команды</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-[#FF9F4D]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-people-group text-[#FF9F4D] text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 font-semibold">Студенческое самоуправление и волонтёрство</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-flask text-green-600 text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 font-semibold">Научные конференции и олимпиады</span>
+                        </div>
+                    </div>
+
+                    <a href="gallery.html"
+                        class="inline-flex items-center gap-3 bg-[#222494] hover:bg-[#1a1b78] text-white font-black text-base uppercase tracking-wider px-10 py-5 rounded-xl transition-all duration-300 hover:shadow-[0_12px_30px_rgba(34,36,148,.4)] hover:-translate-y-1 group">
+                        <i class="fa-solid fa-images"></i>
+                        <span>Смотреть галерею</span>
+                        <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- ПРАВАЯ ЧАСТЬ: Фото-коллаж -->
+                <div class="relative">
+                    <!-- Сетка фотографий -->
+                    <div class="grid grid-cols-2 gap-4">
+
+                        <!-- Фото 1: большое, верхнее левое -->
+                        <div class="group relative rounded-[1.75rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 row-span-1 h-52 sm:h-64">
+                            <img src="vipusk2024.jpeg" alt="Выпускной РУК" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#222494]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-4">
+                                <span class="text-white font-bold text-sm uppercase tracking-wide">Выпускной</span>
+                            </div>
+                        </div>
+
+                        <!-- Фото 2: верхнее правое -->
+                        <div class="group relative rounded-[1.75rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-52 sm:h-64">
+                            <img src="modern_education.png" alt="День открытых дверей" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#D883FF]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-4">
+                                <span class="text-white font-bold text-sm uppercase tracking-wide">День открытых дверей</span>
+                            </div>
+                        </div>
+
+                        <!-- Фото 3: нижнее левое -->
+                        <div class="group relative rounded-[1.75rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-44 sm:h-52">
+                            <img src="it_classroom.png" alt="Занятия в кампусе" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#FF9F4D]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-4">
+                                <span class="text-white font-bold text-sm uppercase tracking-wide">Учёба</span>
+                            </div>
+                        </div>
+
+                        <!-- Фото 4: нижнее правое -->
+                        <div class="group relative rounded-[1.75rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-44 sm:h-52">
+                            <img src="career_success.png" alt="Студенческая жизнь" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#222494]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-4">
+                                <span class="text-white font-bold text-sm uppercase tracking-wide">Студ. жизнь</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Плавающий бейдж-счётчик -->
+                    <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl border border-gray-100 px-6 py-4 flex items-center gap-3 z-10">
+                        <div class="w-12 h-12 bg-[#FF9F4D] rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-camera text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="font-black text-gray-900 text-xl leading-none">100+</p>
+                            <p class="text-gray-500 text-xs font-semibold uppercase tracking-wide mt-0.5">фото в галерее</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- =========== КОНЕЦ СТУД. ЖИЗНИ =========== -->
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // ===== ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ =====
@@ -644,6 +1049,26 @@
                     const isActive = htmlEl.classList.contains('bvi-active');
                     localStorage.setItem('bvi-mode', isActive);
                     bviText.textContent = isActive ? 'ОБЫЧНАЯ ВЕРСИЯ' : 'ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ';
+                });
+            }
+
+            // ===== МОБИЛЬНОЕ МЕНЮ (Гамбургер) =====
+            const mobBtn = document.getElementById('mob-menu-btn');
+            const mobMenu = document.getElementById('mobile-menu');
+            if (mobBtn && mobMenu) {
+                mobBtn.addEventListener('click', () => {
+                    const isOpen = !mobMenu.classList.contains('hidden');
+                    mobMenu.classList.toggle('hidden');
+                    const bars = mobBtn.querySelectorAll('.mob-bar');
+                    if (!isOpen) {
+                        bars[0].style.transform = 'translateY(0.5rem) rotate(45deg)';
+                        bars[1].style.opacity = '0';
+                        bars[2].style.transform = 'translateY(-0.5rem) rotate(-45deg)';
+                    } else {
+                        bars[0].style.transform = '';
+                        bars[1].style.opacity = '';
+                        bars[2].style.transform = '';
+                    }
                 });
             }
 
@@ -669,8 +1094,12 @@
                 ["translate(10%, 15%) scale(1.1)", "translate(-10%, -15%) scale(1.1)", "translate(-35%, 35%) scale(1.7)", "translate(35%, -35%) scale(1.9)"]
             ];
 
+            // Флаг блокировки (для кнопок, клавиш И свайпа)
+            let isAnimating = false;
+
             // Физически отключаем/включаем кнопки — надёжнее флага
             function setControlsEnabled(enabled) {
+                isAnimating = !enabled;
                 [btnPrev, btnNext, ...dots].forEach(el => {
                     if (enabled) {
                         el.style.pointerEvents = '';
@@ -753,8 +1182,219 @@
                 if (e.key === 'ArrowLeft') { goTo(current - 1, 'prev'); resetTimer(); }
                 if (e.key === 'ArrowRight') { goTo(current + 1, 'next'); resetTimer(); }
             });
+
+            // ===== СВАЙП НА МОБИЛЬНЫХ =====
+            let touchStartX = 0;
+            let touchEndX = 0;
+            const heroEl = document.getElementById('hero');
+
+            heroEl.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            heroEl.addEventListener('touchend', e => {
+                if (isAnimating) return; // блокируем свайп во время анимации
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) {
+                        goTo(current + 1, 'next');
+                    } else {
+                        goTo(current - 1, 'prev');
+                    }
+                    resetTimer();
+                }
+            }, { passive: true });
+            // ===== КОНЕЦ СВАЙПА =====
+
+            // ===== АНИМИРОВАННЫЕ СЧЁТЧИКИ (IntersectionObserver) =====
+            function animateCounter(el) {
+                const target = +el.dataset.target;
+                const suffix = el.dataset.suffix || '';
+                const duration = 1800;
+                const step = 16;
+                const steps = Math.round(duration / step);
+                let frame = 0;
+
+                const timer = setInterval(() => {
+                    frame++;
+                    const progress = frame / steps;
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.round(target * eased);
+
+                    if (target >= 1000) {
+                        el.textContent = current.toLocaleString('ru-RU') + suffix;
+                    } else {
+                        el.textContent = current + suffix;
+                    }
+
+                    if (frame >= steps) {
+                        clearInterval(timer);
+                        if (target >= 1000) {
+                            el.textContent = target.toLocaleString('ru-RU') + suffix;
+                        } else {
+                            el.textContent = target + suffix;
+                        }
+                    }
+                }, step);
+            }
+
+            const statObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const numEl = entry.target.querySelector('.stat-number');
+                        if (numEl && !numEl.dataset.animated) {
+                            numEl.dataset.animated = 'true';
+                            animateCounter(numEl);
+                        }
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            document.querySelectorAll('.stat-card').forEach(card => statObserver.observe(card));
+            // ===== КОНЕЦ СЧЁТЧИКОВ =====
+
         });
     </script>
+
+<!-- =========== FOOTER =========== -->
+<footer class="bg-[#0b0c2a] text-white relative overflow-hidden">
+
+    <!-- Декоративные орбы -->
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute w-[40vw] h-[40vw] bg-[#222494] rounded-full blur-[160px] opacity-30 -top-1/2 -left-1/4"></div>
+        <div class="absolute w-[30vw] h-[30vw] bg-[#8B0080] rounded-full blur-[140px] opacity-20 -bottom-1/4 -right-1/4"></div>
+    </div>
+
+    <!-- Основное содержимое футера -->
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        <!-- Верхняя часть: 4 колонки -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 py-16 border-b border-white/10">
+
+            <!-- Колонка 1: Логотип и о нас -->
+            <div class="lg:col-span-1">
+                <a href="index.html" class="block mb-5">
+                    <img src="logo.png" alt="Логотип РУК" class="h-12 w-auto object-contain">
+                </a>
+                <p class="text-white/60 text-sm font-medium leading-relaxed mb-6">
+                    АНО ВО «Российский университет кооперации» — ведущий экономический университет России с историей с 1912 года.
+                </p>
+                <!-- Соцсети -->
+                <div class="flex gap-3">
+                    <a href="https://vk.com/ru.coop" target="_blank" rel="noopener" aria-label="ВКонтакте"
+                        class="w-10 h-10 rounded-xl bg-white/8 hover:bg-[#0077FF] border border-white/10 hover:border-[#0077FF] flex items-center justify-center text-white/60 hover:text-white transition-all duration-300">
+                        <i class="fa-brands fa-vk text-sm"></i>
+                    </a>
+                    <a href="https://ok.ru/ruk" target="_blank" rel="noopener" aria-label="Одноклассники"
+                        class="w-10 h-10 rounded-xl bg-white/8 hover:bg-[#F7931E] border border-white/10 hover:border-[#F7931E] flex items-center justify-center text-white/60 hover:text-white transition-all duration-300">
+                        <i class="fa-brands fa-odnoklassniki text-sm"></i>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener" aria-label="MAX"
+                        class="w-10 h-10 rounded-xl bg-white/8 hover:bg-[#0057FF] border border-white/10 hover:border-[#0057FF] flex items-center justify-center text-white/60 hover:text-white transition-all duration-300">
+                        <span style="display:block;width:20px;height:20px;background:url('https://maxicons.ru/icons/Max_logo.svg') center/contain no-repeat;opacity:0.6;"></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Колонка 2: Навигация -->
+            <div>
+                <h3 class="text-white font-black uppercase tracking-widest text-xs mb-6">Разделы сайта</h3>
+                <ul class="space-y-3">
+                    <li><a href="index.html" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Главная страница</a></li>
+                    <li><a href="gallery.html" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Галерея</a></li>
+                    <li><a href="feedback.html" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Обратная связь</a></li>
+                    <li><a href="contacts.html" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Контакты</a></li>
+                    <li><a href="https://ruk.ac.ru/sveden/" target="_blank" rel="noopener" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Сведения об организации</a></li>
+                </ul>
+            </div>
+
+            <!-- Колонка 3: Контакты -->
+            <div>
+                <h3 class="text-white font-black uppercase tracking-widest text-xs mb-6">Контакты</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-[#FF9F4D] text-sm mt-0.5 flex-shrink-0"></i>
+                        <span class="text-white/60 text-sm font-medium leading-relaxed">141014, Московская обл.,<br>г. Мытищи, ул. В. Волошиной, д. 12/30</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-[#FF9F4D] text-sm flex-shrink-0"></i>
+                        <a href="tel:+74951234567" class="text-white/60 hover:text-white text-sm font-medium transition-colors">+7 (495) 123-45-67</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-[#FF9F4D] text-sm flex-shrink-0"></i>
+                        <a href="mailto:info@ruk.ru" class="text-white/60 hover:text-white text-sm font-medium transition-colors">info@ruk.ru</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-clock text-[#FF9F4D] text-sm flex-shrink-0"></i>
+                        <span class="text-white/60 text-sm font-medium">Пн–Пт: 09:00–18:00</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Колонка 4: Ведомства и документы -->
+            <div>
+                <h3 class="text-white font-black uppercase tracking-widest text-xs mb-6">Официально</h3>
+                <ul class="space-y-3 mb-6">
+                    <li>
+                        <a href="https://minobrnauki.gov.ru/" target="_blank" rel="noopener"
+                            class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group">
+                            <i class="fa-solid fa-building-columns text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>
+                            Минобрнауки России
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://obrnadzor.gov.ru/" target="_blank" rel="noopener"
+                            class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group">
+                            <i class="fa-solid fa-shield-halved text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>
+                            Рособрнадзор
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://ruk.ac.ru/sveden/document/" target="_blank" rel="noopener"
+                            class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group">
+                            <i class="fa-solid fa-file-contract text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>
+                            Лицензии и аккредитация
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group">
+                            <i class="fa-solid fa-lock text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>
+                            Политика конфиденциальности
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group">
+                            <i class="fa-solid fa-user-shield text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>
+                            Согласие на обработку данных
+                        </a>
+                    </li>
+                </ul>
+                <!-- Приёмная комиссия -->
+                <div class="bg-[#FF9F4D]/10 border border-[#FF9F4D]/20 rounded-xl p-4">
+                    <p class="text-[#FF9F4D] font-black text-xs uppercase tracking-wider mb-1">Приёмная комиссия</p>
+                    <a href="tel:+74951234569" class="text-white font-bold text-base hover:text-[#FF9F4D] transition-colors">+7 (495) 123-45-69</a>
+                    <p class="text-white/40 text-xs mt-1">Пн–Пт: 09:00–17:00</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Нижняя полоска -->
+        <div class="py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-white/40 text-sm text-center sm:text-left">
+                © 2026 АНО ВО «Российский университет кооперации». Все права защищены.
+            </p>
+            <p class="text-white/30 text-xs text-center">
+                Дизайн-проект веб-сайта РУК — дипломная работа
+            </p>
+        </div>
+
+    </div>
+</footer>
+<!-- =========== КОНЕЦ FOOTER =========== -->
 
 </body>
 

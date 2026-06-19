@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — РУК</title>
+    <meta name="description" content="Контакты Российского университета кооперации — адрес, телефоны, схема проезда и реквизиты.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @font-face { font-family:'Panton'; src:local('Panton'); font-weight:400; }
+        @font-face { font-family:'Panton'; src:local('Panton Bold'); font-weight:700; }
+        @font-face { font-family:'Panton'; src:local('Panton Black'); font-weight:900; }
+        body { font-family:'Panton','Montserrat',sans-serif; }
+        .page-hero { background-color:#0f1045; position:relative; overflow:hidden; }
+        .page-hero::before { content:''; position:absolute; width:75vw; height:75vw; background:#2a2cc4; border-radius:50%; filter:blur(150px); opacity:.7; top:-25%; left:-20%; z-index:0; }
+        .page-hero::after  { content:''; position:absolute; width:55vw; height:55vw; background:#D883FF; border-radius:50%; filter:blur(130px); opacity:.45; bottom:-25%; right:-5%; z-index:0; }
+        .page-hero-orbs { pointer-events:none; }
+        .contact-card {
+            background:#fff; border:1px solid #e5e7eb; border-radius:1.75rem;
+            padding:2rem; transition:all .4s cubic-bezier(.34,1.56,.64,1);
+        }
+        .contact-card:hover { border-color:rgba(216,131,255,.35); box-shadow:0 20px 50px rgba(34,36,148,.12); transform:translateY(-5px); }
+        .map-container { border-radius:1.75rem; overflow:hidden; border:2px solid #e5e7eb; }
+        .req-table { width:100%; border-collapse:collapse; }
+        .req-table tr { border-bottom:1px solid #f3f4f6; }
+        .req-table tr:last-child { border-bottom:none; }
+        .req-table td { padding:.875rem 0; font-size:.95rem; }
+        .req-table td:first-child { color:#6b7280; font-weight:600; width:40%; }
+        .req-table td:last-child { color:#111827; font-weight:700; }
+        .social-link { width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; transition:all .3s; border:2px solid #e5e7eb; color:#6b7280; }
+        .social-link:hover { transform:translateY(-3px) scale(1.1); }
+        .social-link.vk:hover { background:#0077FF; border-color:#0077FF; color:#fff; }
+        .social-link.ok:hover { background:#F7931E; border-color:#F7931E; color:#fff; }
+        .social-link.max:hover { background:#0057FF; border-color:#0057FF; color:#fff; }
+        .dept-item { display:flex; align-items:flex-start; gap:1rem; padding:1.25rem; border-radius:1rem; border:1px solid #f3f4f6; transition:all .3s; background:#f9fafb; }
+        .dept-item:hover { border-color:#222494/20; background:#fff; box-shadow:0 4px 16px rgba(34,36,148,.07); }
+        html.bvi-active { font-size:20px !important; }
+        html.bvi-active body { background:#fff !important; }
+        html.bvi-active * { background-color:#fff !important; background-image:none !important; color:#000 !important; border-color:#000 !important; box-shadow:none !important; text-shadow:none !important; backdrop-filter:none !important; opacity:1 !important; }
+        html.bvi-active .absolute:empty { display:none !important; }
+        html.bvi-active img { filter:grayscale(100%) !important; display:block !important; }
+        html.bvi-active a { text-decoration:underline !important; font-weight:800 !important; }
+        html.bvi-active .text-transparent { color:#000 !important; -webkit-text-fill-color:#000 !important; }
+        html.bvi-active .page-hero::before, html.bvi-active .page-hero::after { display:none !important; }
+        html.bvi-active .page-hero-orbs { display:none !important; }
+        html.bvi-active iframe { filter:grayscale(100%) !important; }
+        html.bvi-active img { background-color:transparent !important; }
+        html.bvi-active .social-link.max span[style],
+        html.bvi-active a[aria-label="MAX"] span[style] { background-image:url('https://maxicons.ru/icons/Max_logo_black.svg') !important; opacity:0.8 !important; }
+        html.bvi-active footer .absolute { display:none !important; }
+        html.bvi-active .mob-bar { background-color:#000 !important; }
+        html.bvi-active .mob-bar[style*="opacity: 0"] { opacity: 0 !important; background-color: transparent !important; }
+        html.bvi-active .contact-card { border:2px solid #000 !important; }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+        .contact-card { animation:fadeUp .5s ease both; }
+        .contact-card:nth-child(1){animation-delay:.05s}
+        .contact-card:nth-child(2){animation-delay:.1s}
+        .contact-card:nth-child(3){animation-delay:.15s}
+        .contact-card:nth-child(4){animation-delay:.2s}
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+<!-- ШАПКА -->
+<header class="bg-white sticky top-0 z-50 shadow-sm border-b border-gray-100">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+            <a href="index.html" class="block transition-transform hover:scale-105 duration-300">
+                <img src="logo.png" alt="Логотип РУК" class="h-12 w-auto object-contain">
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium tracking-wide">Главная страница</a>
+                <a href="gallery.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium tracking-wide">Галерея</a>
+                <a href="feedback.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium tracking-wide">Обратная связь</a>
+                <a href="contacts.html" class="text-[#222494] font-extrabold border-b-2 border-[#ff9f4d] pb-1 tracking-wide">Контакты</a>
+            </nav>
+            <div class="flex items-center gap-2">
+                <button id="bvi-toggle" class="flex items-center text-gray-700 hover:text-[#222494] transition-colors font-semibold bg-gray-50 hover:bg-[#222494]/10 px-3 py-2 rounded-lg border border-gray-200 cursor-pointer">
+                    <i class="fa-solid fa-eye text-xl text-[#222494]"></i>
+                    <span id="bvi-text" class="text-sm hidden lg:inline ml-2">ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ</span>
+                </button>
+                <button id="mob-menu-btn" class="md:hidden flex flex-col items-center justify-center gap-1.5 w-10 h-10 rounded-lg hover:bg-gray-100 transition-colors border border-gray-200" aria-label="Открыть меню">
+                    <span class="mob-bar w-5 h-0.5 bg-gray-700 rounded block transition-all duration-300 origin-center"></span>
+                    <span class="mob-bar w-5 h-0.5 bg-gray-700 rounded block transition-all duration-300"></span>
+                    <span class="mob-bar w-5 h-0.5 bg-gray-700 rounded block transition-all duration-300 origin-center"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Мобильное меню -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
+        <nav class="max-w-[1400px] mx-auto px-4 py-2 flex flex-col">
+            <a href="index.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium py-3 border-b border-gray-100 flex items-center gap-3"><i class="fa-solid fa-house text-xs text-gray-400"></i> Главная страница</a>
+            <a href="gallery.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium py-3 border-b border-gray-100 flex items-center gap-3"><i class="fa-solid fa-images text-xs text-gray-400"></i> Галерея</a>
+            <a href="feedback.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium py-3 border-b border-gray-100 flex items-center gap-3"><i class="fa-solid fa-message text-xs text-gray-400"></i> Обратная связь</a>
+            <a href="contacts.html" class="text-[#222494] font-extrabold py-3 flex items-center gap-3"><i class="fa-solid fa-location-dot text-xs"></i> Контакты</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="page-hero py-20 md:py-28">
+    <!-- Mesh орбы (как на главном баннере) -->
+    <div class="page-hero-orbs absolute inset-0 overflow-hidden z-0">
+        <div style="position:absolute;width:48vw;height:48vw;background:#8B0080;border-radius:50%;filter:blur(140px);opacity:.45;bottom:-25%;left:5%;"></div>
+        <div style="position:absolute;width:42vw;height:42vw;background:#D883FF;border-radius:50%;filter:blur(120px);opacity:.3;top:-10%;right:10%;"></div>
+        <div style="position:absolute;width:32vw;height:32vw;background:rgba(255,159,77,.7);border-radius:50%;filter:blur(110px);opacity:.2;bottom:0;left:30%;"></div>
+        <div style="position:absolute;inset:0;backdrop-filter:blur(50px);z-index:1;"></div>
+    </div>
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <p class="text-[#FF9F4D] font-bold uppercase tracking-[0.3em] text-sm mb-4">Найдите нас</p>
+        <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tight leading-[1.1] text-white drop-shadow-lg mb-6">Контакты</h1>
+        <p class="text-white/70 text-lg md:text-xl font-medium max-w-2xl mx-auto leading-relaxed">
+            Мы находимся в Москве и всегда рады помочь. Выберите удобный способ связи.
+        </p>
+    </div>
+</section>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<main>
+
+    <!-- КАРТОЧКИ КОНТАКТОВ -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+
+                <!-- Адрес -->
+                <div class="contact-card group">
+                    <div class="w-14 h-14 bg-[#222494]/5 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-[#222494] transition-colors duration-300">
+                        <i class="fa-solid fa-location-dot text-2xl text-[#222494] group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="text-base font-black text-gray-900 uppercase tracking-tight mb-3">Адрес</h3>
+                    <p class="text-gray-600 font-medium leading-relaxed text-sm">141014, Московская область,<br>г. Мытищи,<br>ул. В. Волошиной, д. 12/30</p>
+                    <a href="https://yandex.ru/maps/?text=Мытищи+Волошиной+12/30" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-4 text-[#222494] font-bold text-sm hover:gap-3 transition-all">
+                        Открыть карту <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Телефоны -->
+                <div class="contact-card group">
+                    <div class="w-14 h-14 bg-[#FF9F4D]/10 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-[#FF9F4D] transition-colors duration-300">
+                        <i class="fa-solid fa-phone text-2xl text-[#FF9F4D] group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="text-base font-black text-gray-900 uppercase tracking-tight mb-3">Телефон</h3>
+                    <div class="space-y-2">
+                        <a href="tel:+74951234567" class="block text-gray-600 font-semibold text-sm hover:text-[#222494] transition-colors">+7 (495) 123-45-67</a>
+                        <a href="tel:+74951234568" class="block text-gray-600 font-semibold text-sm hover:text-[#222494] transition-colors">+7 (495) 123-45-68</a>
+                        <a href="tel:+74991234567" class="block text-gray-600 font-semibold text-sm hover:text-[#222494] transition-colors">+7 (499) 123-45-67</a>
+                    </div>
+                    <p class="text-gray-400 text-xs font-medium mt-3">Пн–Пт: 09:00–18:00</p>
+                </div>
+
+                <!-- Email -->
+                <div class="contact-card group">
+                    <div class="w-14 h-14 bg-[#D883FF]/10 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-[#D883FF] transition-colors duration-300">
+                        <i class="fa-solid fa-envelope text-2xl text-[#D883FF] group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="text-base font-black text-gray-900 uppercase tracking-tight mb-3">Электронная почта</h3>
+                    <div class="space-y-2">
+                        <a href="mailto:info@ruk.ru" class="block text-gray-600 font-semibold text-sm hover:text-[#222494] transition-colors break-all">info@ruk.ru</a>
+                        <a href="mailto:priem@ruk.ru" class="block text-gray-600 font-semibold text-sm hover:text-[#222494] transition-colors break-all">priem@ruk.ru</a>
+                    </div>
+                    <p class="text-gray-400 text-xs font-medium mt-3">Ответ в течение 24 часов</p>
+                </div>
+
+                <!-- Соцсети -->
+                <div class="contact-card group">
+                    <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-green-500 transition-colors duration-300">
+                        <i class="fa-solid fa-share-nodes text-2xl text-green-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="text-base font-black text-gray-900 uppercase tracking-tight mb-4">Мы в соцсетях</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#" class="social-link vk" aria-label="ВКонтакте"><i class="fa-brands fa-vk"></i></a>
+                        <a href="#" class="social-link ok" aria-label="Одноклассники"><i class="fa-brands fa-odnoklassniki"></i></a>
+                        <a href="#" class="social-link max" aria-label="MAX"><span style="display:block;width:24px;height:24px;background:url('https://maxicons.ru/icons/Max_logo_black.svg') center/contain no-repeat;opacity:0.45;"></span></a>
+                    </div>
+                    <p class="text-gray-400 text-xs font-medium mt-4">Подписывайтесь на новости</p>
+                </div>
+
+            </div>
+
+            <!-- КАРТА + ОТДЕЛЫ -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-8 mb-16">
+
+                <!-- Карта -->
+                <div>
+                    <h2 class="text-3xl font-black text-[#222494] uppercase tracking-tight mb-6">
+                        Схема <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#222494] to-[#D883FF]">проезда</span>
+                    </h2>
+                    <div class="map-container shadow-lg" style="height:420px;">
+                        <iframe
+                            src="https://yandex.ru/map-widget/v1/?ll=37.729722%2C55.911389&z=15&pt=37.729722%2C55.911389%2Cpm2rdm~&text=Мытищи%2C%20ул.%20В.%20Волошиной%2C%20д.%2012%2F30"
+                            width="100%" height="100%" frameborder="0"
+                            allowfullscreen title="Карта расположения РУК"
+                            style="display:block;">
+                        </iframe>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2 text-sm text-gray-600 font-medium">
+                            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fa-solid fa-train-subway text-green-600 text-xs"></i>
+                            </div>
+                            <span><strong>Ж/Д:</strong> ст. Перловская, 5 мин пешком</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-gray-600 font-medium">
+                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fa-solid fa-bus text-blue-600 text-xs"></i>
+                            </div>
+                            <span><strong>Автобус:</strong> маршруты 1, 4, 17, 22</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-gray-600 font-medium">
+                            <div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i class="fa-solid fa-car text-orange-600 text-xs"></i>
+                            </div>
+                            <span><strong>Парковка:</strong> бесплатная на территории</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Подразделения -->
+                <div>
+                    <h2 class="text-3xl font-black text-[#222494] uppercase tracking-tight mb-6">
+                        Подразделения
+                    </h2>
+                    <div class="flex flex-col gap-3">
+                        <div class="dept-item">
+                            <div class="w-10 h-10 bg-[#222494]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-user-graduate text-[#222494] text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="font-black text-gray-900 text-sm">Приёмная комиссия</p>
+                                <a href="tel:+74951234569" class="text-[#222494] font-semibold text-sm hover:underline">+7 (495) 123-45-69</a>
+                                <p class="text-gray-400 text-xs mt-0.5">Пн–Пт: 09:00–17:00</p>
+                            </div>
+                        </div>
+                        <div class="dept-item">
+                            <div class="w-10 h-10 bg-[#FF9F4D]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-book text-[#FF9F4D] text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="font-black text-gray-900 text-sm">Учебный отдел</p>
+                                <a href="tel:+74951234570" class="text-[#222494] font-semibold text-sm hover:underline">+7 (495) 123-45-70</a>
+                                <p class="text-gray-400 text-xs mt-0.5">Пн–Пт: 09:00–18:00</p>
+                            </div>
+                        </div>
+                        <div class="dept-item">
+                            <div class="w-10 h-10 bg-[#D883FF]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-ruble-sign text-[#D883FF] text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="font-black text-gray-900 text-sm">Бухгалтерия</p>
+                                <a href="tel:+74951234571" class="text-[#222494] font-semibold text-sm hover:underline">+7 (495) 123-45-71</a>
+                                <p class="text-gray-400 text-xs mt-0.5">Пн–Пт: 09:00–16:00</p>
+                            </div>
+                        </div>
+                        <div class="dept-item">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-briefcase-medical text-green-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="font-black text-gray-900 text-sm">Медицинский пункт</p>
+                                <a href="tel:+74951234572" class="text-[#222494] font-semibold text-sm hover:underline">+7 (495) 123-45-72</a>
+                                <p class="text-gray-400 text-xs mt-0.5">Пн–Пт: 09:00–15:00</p>
+                            </div>
+                        </div>
+                        <div class="dept-item">
+                            <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-shield-halved text-red-500 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="font-black text-gray-900 text-sm">Охрана / Пропуска</p>
+                                <a href="tel:+74951234573" class="text-[#222494] font-semibold text-sm hover:underline">+7 (495) 123-45-73</a>
+                                <p class="text-gray-400 text-xs mt-0.5">Круглосуточно</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- РЕКВИЗИТЫ -->
+            <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm overflow-hidden">
+                <div class="bg-[#222494] px-8 py-6 flex items-center gap-4">
+                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-file-invoice text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-white uppercase tracking-tight">Реквизиты организации</h2>
+                        <p class="text-white/60 text-sm font-medium">Для юридических обращений и документооборота</p>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <table class="req-table">
+                                <tr><td>Полное наименование</td><td>Автономная некоммерческая организация высшего образования «Российский университет кооперации»</td></tr>
+                                <tr><td>Сокращённое название</td><td>АНО ВО «Российский университет кооперации»</td></tr>
+                                <tr><td>ИНН</td><td>7729416052</td></tr>
+                                <tr><td>КПП</td><td>772901001</td></tr>
+                                <tr><td>ОГРН</td><td>1027700186950</td></tr>
+                            </table>
+                        </div>
+                        <div>
+                            <table class="req-table">
+                                <tr><td>Юридический адрес</td><td>141014, Московская область, г. Мытищи, ул. В. Волошиной, д. 12/30</td></tr>
+                                <tr><td>Расчётный счёт</td><td>40703810000000000000</td></tr>
+                                <tr><td>БИК</td><td>044525225</td></tr>
+                                <tr><td>Банк</td><td>ПАО Сбербанк, г. Москва</td></tr>
+                                <tr><td>Корр. счёт</td><td>30101810400000000225</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA-БЛОК -->
+    <section class="bg-[#0b0c2a] py-20 relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none">
+            <div style="position:absolute;width:60vw;height:60vw;background:#222494;border-radius:50%;filter:blur(120px);opacity:.4;top:-20%;right:-10%;"></div>
+            <div style="position:absolute;width:40vw;height:40vw;background:#8B0080;border-radius:50%;filter:blur(100px);opacity:.3;bottom:-15%;left:-5%;"></div>
+        </div>
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="text-4xl md:text-6xl font-black text-white uppercase tracking-tight leading-[1.1] mb-6">
+                Есть вопросы?<br><span class="text-[#FF9F4D]">Напишите нам!</span>
+            </h2>
+            <p class="text-white/70 text-lg font-medium max-w-xl mx-auto mb-10">
+                Приёмная комиссия готова ответить на любой вопрос о поступлении, обучении и студенческой жизни.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="feedback.html" class="inline-block bg-[#FF9F4D] hover:bg-[#f08d3a] text-white font-black text-base uppercase tracking-wider px-10 py-5 rounded-xl transition-all duration-300 hover:shadow-[0_12px_30px_rgba(255,159,77,.4)] hover:-translate-y-1">
+                    <i class="fa-solid fa-paper-plane mr-2"></i>Оставить заявку
+                </a>
+                <a href="tel:+74951234567" class="inline-block bg-white/10 hover:bg-white/20 border-2 border-white/20 hover:border-white/40 text-white font-black text-base uppercase tracking-wider px-10 py-5 rounded-xl transition-all duration-300 hover:-translate-y-1">
+                    <i class="fa-solid fa-phone mr-2"></i>Позвонить
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- =========== FOOTER =========== -->
+<footer class="bg-[#0b0c2a] text-white relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute w-[40vw] h-[40vw] bg-[#2a2cc4] rounded-full blur-[160px] opacity-35 -top-1/2 -left-1/4"></div>
+        <div class="absolute w-[30vw] h-[30vw] bg-[#D883FF] rounded-full blur-[140px] opacity-20 -bottom-1/4 -right-1/4"></div>
+        <div class="absolute w-[20vw] h-[20vw] bg-[#FF9F4D] rounded-full blur-[120px] opacity-10 top-1/3 right-1/4"></div>
+    </div>
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 py-16 border-b border-white/10">
+            <div class="lg:col-span-1">
+                <a href="index.html" class="block mb-5"><img src="logo.png" alt="Логотип РУК" class="h-12 w-auto object-contain"></a>
+                <p class="text-white/60 text-sm font-medium leading-relaxed mb-6">АНО ВО «Российский университет кооперации» — ведущий экономический университет России с историей с 1912 года.</p>
+                <div class="flex gap-3">
+                    <a href="https://vk.com/ru.coop" target="_blank" rel="noopener" aria-label="ВКонтакте" class="w-10 h-10 rounded-xl bg-white/8 hover:bg-[#0077FF] border border-white/10 hover:border-[#0077FF] flex items-center justify-center text-white/60 hover:text-white transition-all duration-300"><i class="fa-brands fa-vk text-sm"></i></a>
+                    <a href="https://ok.ru/ruk" target="_blank" rel="noopener" aria-label="Одноклассники" class="w-10 h-10 rounded-xl bg-white/8 hover:bg-[#F7931E] border border-white/10 hover:border-[#F7931E] flex items-center justify-center text-white/60 hover:text-white transition-all duration-300"><i class="fa-brands fa-odnoklassniki text-sm"></i></a>
+                    <a href="#" target="_blank" rel="noopener" aria-label="MAX" class="w-10 h-10 rounded-xl bg-white/8 hover:bg-[#0057FF] border border-white/10 hover:border-[#0057FF] flex items-center justify-center text-white/60 hover:text-white transition-all duration-300"><span style="display:block;width:20px;height:20px;background:url('https://maxicons.ru/icons/Max_logo.svg') center/contain no-repeat;opacity:0.6;"></span></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-white font-black uppercase tracking-widest text-xs mb-6">Разделы сайта</h3>
+                <ul class="space-y-3">
+                    <li><a href="index.html" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Главная страница</a></li>
+                    <li><a href="gallery.html" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Галерея</a></li>
+                    <li><a href="feedback.html" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Обратная связь</a></li>
+                    <li><a href="contacts.html" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Контакты</a></li>
+                    <li><a href="https://ruk.ac.ru/sveden/" target="_blank" rel="noopener" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Сведения об организации</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-black uppercase tracking-widest text-xs mb-6">Контакты</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot text-[#FF9F4D] text-sm mt-0.5 flex-shrink-0"></i><span class="text-white/60 text-sm font-medium leading-relaxed">141014, Московская обл.,<br>г. Мытищи, ул. В. Волошиной, д. 12/30</span></li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-[#FF9F4D] text-sm flex-shrink-0"></i><a href="tel:+74951234567" class="text-white/60 hover:text-white text-sm font-medium transition-colors">+7 (495) 123-45-67</a></li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-[#FF9F4D] text-sm flex-shrink-0"></i><a href="mailto:info@ruk.ru" class="text-white/60 hover:text-white text-sm font-medium transition-colors">info@ruk.ru</a></li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-clock text-[#FF9F4D] text-sm flex-shrink-0"></i><span class="text-white/60 text-sm font-medium">Пн–Пт: 09:00–18:00</span></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-black uppercase tracking-widest text-xs mb-6">Официально</h3>
+                <ul class="space-y-3 mb-6">
+                    <li><a href="https://minobrnauki.gov.ru/" target="_blank" rel="noopener" class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group"><i class="fa-solid fa-building-columns text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>Минобрнауки России</a></li>
+                    <li><a href="https://obrnadzor.gov.ru/" target="_blank" rel="noopener" class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group"><i class="fa-solid fa-shield-halved text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>Рособрнадзор</a></li>
+                    <li><a href="https://ruk.ac.ru/sveden/document/" target="_blank" rel="noopener" class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group"><i class="fa-solid fa-file-contract text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>Лицензии и аккредитация</a></li>
+                    <li><a href="#" class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group"><i class="fa-solid fa-lock text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>Политика конфиденциальности</a></li>
+                    <li><a href="#" class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group"><i class="fa-solid fa-user-shield text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>Согласие на обработку данных</a></li>
+                </ul>
+                <div class="bg-[#FF9F4D]/10 border border-[#FF9F4D]/20 rounded-xl p-4">
+                    <p class="text-[#FF9F4D] font-black text-xs uppercase tracking-wider mb-1">Приёмная комиссия</p>
+                    <a href="tel:+74951234569" class="text-white font-bold text-base hover:text-[#FF9F4D] transition-colors">+7 (495) 123-45-69</a>
+                    <p class="text-white/40 text-xs mt-1">Пн–Пт: 09:00–17:00</p>
+                </div>
+            </div>
+        </div>
+        <div class="py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-white/40 text-sm text-center sm:text-left">© 2026 АНО ВО «Российский университет кооперации». Все права защищены.</p>
+            <p class="text-white/30 text-xs text-center">Дизайн-проект веб-сайта РУК — дипломная работа</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const bviBtn = document.getElementById('bvi-toggle');
+    const bviText = document.getElementById('bvi-text');
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('bvi-mode') === 'true') { htmlEl.classList.add('bvi-active'); if(bviText) bviText.textContent = 'ОБЫЧНАЯ ВЕРСИЯ'; }
+    if (bviBtn) bviBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('bvi-active');
+        const isActive = htmlEl.classList.contains('bvi-active');
+        localStorage.setItem('bvi-mode', isActive);
+        if(bviText) bviText.textContent = isActive ? 'ОБЫЧНАЯ ВЕРСИЯ' : 'ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ';
+    });
+
+    // Мобильное меню
+    const mobBtn = document.getElementById('mob-menu-btn');
+    const mobMenu = document.getElementById('mobile-menu');
+    if (mobBtn && mobMenu) {
+        mobBtn.addEventListener('click', () => {
+            const isOpen = !mobMenu.classList.contains('hidden');
+            mobMenu.classList.toggle('hidden');
+            const bars = mobBtn.querySelectorAll('.mob-bar');
+            if (!isOpen) {
+                bars[0].style.transform = 'translateY(0.5rem) rotate(45deg)';
+                bars[1].style.opacity = '0';
+                bars[2].style.transform = 'translateY(-0.5rem) rotate(-45deg)';
+            } else {
+                bars[0].style.transform = '';
+                bars[1].style.opacity = '';
+                bars[2].style.transform = '';
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>

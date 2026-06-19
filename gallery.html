@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея — РУК</title>
+    <meta name="description" content="Фотогалерея университета — жизнь кампуса, учёба и мероприятия.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @font-face { font-family:'Panton'; src:local('Panton'); font-weight:400; }
+        @font-face { font-family:'Panton'; src:local('Panton Bold'); font-weight:700; }
+        @font-face { font-family:'Panton'; src:local('Panton Black'); font-weight:900; }
+        body { font-family:'Panton','Montserrat',sans-serif; }
+        .btn-accent { background-color:#FF9F4D; color:white; transition:all .3s ease; }
+        .btn-accent:hover { background-color:#f08d3a; transform:translateY(-2px); box-shadow:0 10px 25px rgba(255,159,77,.4); }
+        .page-hero { background-color:#0f1045; position:relative; overflow:hidden; }
+        .page-hero::before { content:''; position:absolute; width:75vw; height:75vw; background:#2a2cc4; border-radius:50%; filter:blur(150px); opacity:.7; top:-25%; left:-20%; z-index:0; }
+        .page-hero::after  { content:''; position:absolute; width:55vw; height:55vw; background:#D883FF; border-radius:50%; filter:blur(130px); opacity:.45; bottom:-25%; right:-5%; z-index:0; }
+        .page-hero-orbs { pointer-events:none; }
+        .gallery-item { overflow:hidden; border-radius:1.5rem; position:relative; cursor:pointer; box-shadow:0 4px 20px rgba(0,0,0,.08); transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s; }
+        .gallery-item:hover { transform:translateY(-6px) scale(1.01); box-shadow:0 20px 50px rgba(34,36,148,.18); }
+        .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .6s ease; display:block; }
+        .gallery-item:hover img { transform:scale(1.07); }
+        .gallery-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(34,36,148,.85) 0%,transparent 60%); opacity:0; transition:opacity .4s; display:flex; align-items:flex-end; padding:1.5rem; }
+        .gallery-item:hover .gallery-overlay { opacity:1; }
+        #lightbox { display:none; position:fixed; inset:0; background:rgba(11,12,42,.95); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(8px); }
+        #lightbox.open { display:flex; }
+        #lightbox img { max-width:88vw; max-height:82vh; border-radius:1.5rem; object-fit:contain; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+        .lb-ctrl { position:absolute; top:1.5rem; right:1.5rem; width:48px; height:48px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:1.2rem; cursor:pointer; transition:background .3s; }
+        .lb-ctrl:hover { background:rgba(255,159,77,.5); }
+        .lb-arrow { position:absolute; top:50%; transform:translateY(-50%); width:48px; height:48px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; cursor:pointer; transition:all .3s; }
+        .lb-arrow:hover { background:rgba(255,255,255,.25); }
+        .filter-tab { padding:.5rem 1.5rem; border-radius:9999px; font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; cursor:pointer; transition:all .3s; border:2px solid transparent; }
+        .filter-tab.active { background:#222494; color:white; border-color:#222494; }
+        .filter-tab:not(.active) { background:white; color:#6b7280; border-color:#e5e7eb; }
+        .filter-tab:not(.active):hover { border-color:#222494; color:#222494; }
+        html.bvi-active { font-size:20px !important; }
+        html.bvi-active body { background:#ffffff !important; }
+        html.bvi-active * { background-color:#ffffff !important; background-image:none !important; color:#000000 !important; border-color:#000000 !important; box-shadow:none !important; text-shadow:none !important; backdrop-filter:none !important; opacity:1 !important; }
+        html.bvi-active .absolute:empty { display:none !important; }
+        html.bvi-active img { filter:grayscale(100%) !important; display:block !important; }
+        html.bvi-active a { text-decoration:underline !important; font-weight:800 !important; }
+        html.bvi-active .text-transparent { color:#000000 !important; -webkit-text-fill-color:#000000 !important; }
+        html.bvi-active .page-hero::before,html.bvi-active .page-hero::after { display:none !important; }
+        html.bvi-active .page-hero-orbs { display:none !important; }
+        html.bvi-active .gallery-overlay { display:none !important; }
+        html.bvi-active .gallery-item { border:2px solid #000 !important; }
+        html.bvi-active img { background-color:transparent !important; }
+        html.bvi-active a[aria-label="MAX"] span[style] { background-image:url('https://maxicons.ru/icons/Max_logo_black.svg') !important; opacity:0.8 !important; }
+        html.bvi-active footer .absolute { display:none !important; }
+        html.bvi-active .mob-bar { background-color:#000 !important; }
+        html.bvi-active .mob-bar[style*="opacity: 0"] { opacity: 0 !important; background-color: transparent !important; }
+        html.bvi-active #lightbox { background:rgba(255,255,255,.95) !important; }
+        html.bvi-active #lightbox img { box-shadow:none !important; border:2px solid #000 !important; }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+        .gallery-item { animation:fadeUp .5s ease both; }
+        .gallery-item:nth-child(1){animation-delay:.05s}.gallery-item:nth-child(2){animation-delay:.1s}.gallery-item:nth-child(3){animation-delay:.15s}.gallery-item:nth-child(4){animation-delay:.2s}.gallery-item:nth-child(5){animation-delay:.25s}.gallery-item:nth-child(6){animation-delay:.3s}.gallery-item:nth-child(7){animation-delay:.35s}.gallery-item:nth-child(8){animation-delay:.4s}.gallery-item:nth-child(9){animation-delay:.45s}.gallery-item:nth-child(10){animation-delay:.5s}.gallery-item:nth-child(11){animation-delay:.55s}.gallery-item:nth-child(12){animation-delay:.6s}
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+<!-- ШАПКА -->
+<header class="bg-white sticky top-0 z-50 shadow-sm border-b border-gray-100">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+            <a href="index.html" class="block transition-transform hover:scale-105 duration-300">
+                <img src="logo.png" alt="Логотип РУК" class="h-12 w-auto object-contain">
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium tracking-wide">Главная страница</a>
+                <a href="gallery.html" class="text-[#222494] font-extrabold border-b-2 border-[#ff9f4d] pb-1 tracking-wide">Галерея</a>
+                <a href="feedback.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium tracking-wide">Обратная связь</a>
+                <a href="contacts.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium tracking-wide">Контакты</a>
+            </nav>
+            <div class="flex items-center gap-2">
+                <button id="bvi-toggle" class="flex items-center text-gray-700 hover:text-[#222494] transition-colors font-semibold bg-gray-50 hover:bg-[#222494]/10 px-3 py-2 rounded-lg border border-gray-200 cursor-pointer">
+                    <i class="fa-solid fa-eye text-xl text-[#222494]"></i>
+                    <span id="bvi-text" class="text-sm hidden lg:inline ml-2">ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ</span>
+                </button>
+                <button id="mob-menu-btn" class="md:hidden flex flex-col items-center justify-center gap-1.5 w-10 h-10 rounded-lg hover:bg-gray-100 transition-colors border border-gray-200" aria-label="Открыть меню">
+                    <span class="mob-bar w-5 h-0.5 bg-gray-700 rounded block transition-all duration-300 origin-center"></span>
+                    <span class="mob-bar w-5 h-0.5 bg-gray-700 rounded block transition-all duration-300"></span>
+                    <span class="mob-bar w-5 h-0.5 bg-gray-700 rounded block transition-all duration-300 origin-center"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Мобильное меню -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
+        <nav class="max-w-[1400px] mx-auto px-4 py-2 flex flex-col">
+            <a href="index.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium py-3 border-b border-gray-100 flex items-center gap-3"><i class="fa-solid fa-house text-xs text-gray-400"></i> Главная страница</a>
+            <a href="gallery.html" class="text-[#222494] font-extrabold py-3 border-b border-gray-100 flex items-center gap-3"><i class="fa-solid fa-images text-xs"></i> Галерея</a>
+            <a href="feedback.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium py-3 border-b border-gray-100 flex items-center gap-3"><i class="fa-solid fa-message text-xs text-gray-400"></i> Обратная связь</a>
+            <a href="contacts.html" class="text-gray-600 hover:text-[#222494] transition-colors font-medium py-3 flex items-center gap-3"><i class="fa-solid fa-location-dot text-xs text-gray-400"></i> Контакты</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="page-hero py-20 md:py-28">
+    <!-- Mesh орбы (как на главном баннере) -->
+    <div class="page-hero-orbs absolute inset-0 overflow-hidden z-0">
+        <div style="position:absolute;width:48vw;height:48vw;background:#8B0080;border-radius:50%;filter:blur(140px);opacity:.45;bottom:-25%;left:5%;"></div>
+        <div style="position:absolute;width:42vw;height:42vw;background:#D883FF;border-radius:50%;filter:blur(120px);opacity:.3;top:-10%;right:10%;"></div>
+        <div style="position:absolute;width:32vw;height:32vw;background:rgba(255,159,77,.7);border-radius:50%;filter:blur(110px);opacity:.2;bottom:0;left:30%;"></div>
+        <div style="position:absolute;inset:0;backdrop-filter:blur(50px);z-index:1;"></div>
+    </div>
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <p class="text-[#FF9F4D] font-bold uppercase tracking-[0.3em] text-sm mb-4">Медиа-пространство</p>
+        <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tight leading-[1.1] text-white drop-shadow-lg mb-6">Галерея</h1>
+        <p class="text-white/70 text-lg md:text-xl font-medium max-w-2xl mx-auto leading-relaxed">
+            Жизнь кампуса, учебный процесс, студенческие мероприятия и яркие моменты учёбы в нашем университете.
+        </p>
+    </div>
+</section>
+
+<!-- ФИЛЬТРЫ -->
+<div class="bg-white border-b border-gray-100 sticky top-20 z-40">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3 py-4 overflow-x-auto" id="filter-bar">
+            <button class="filter-tab active whitespace-nowrap" data-filter="all">Все</button>
+            <button class="filter-tab whitespace-nowrap" data-filter="study">Учёба</button>
+            <button class="filter-tab whitespace-nowrap" data-filter="events">Мероприятия</button>
+            <button class="filter-tab whitespace-nowrap" data-filter="life">Студ. жизнь</button>
+        </div>
+    </div>
+</div>
+
+<!-- ГАЛЕРЕЯ -->
+<main class="py-16 bg-gray-50">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-8">
+            <p class="text-gray-500 font-medium">Показано фотографий: <span class="font-black text-[#222494]" id="count-num">9</span></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[280px]" id="gallery-grid">
+
+
+
+            <div class="gallery-item" data-category="study" data-title="Лекция по IT-дисциплинам">
+                <img src="it_classroom.png" alt="Лекция по IT-дисциплинам" loading="lazy">
+                <div class="gallery-overlay"><div><p class="text-white/60 text-xs uppercase tracking-wider mb-1">Учёба</p><p class="text-white font-bold text-lg">Лекция по IT-дисциплинам</p></div></div>
+            </div>
+
+            <div class="gallery-item" data-category="events" data-title="День открытых дверей">
+                <img src="modern_education.png" alt="День открытых дверей" loading="lazy">
+                <div class="gallery-overlay"><div><p class="text-white/60 text-xs uppercase tracking-wider mb-1">Мероприятия</p><p class="text-white font-bold text-lg">День открытых дверей</p></div></div>
+            </div>
+
+            <div class="gallery-item" data-category="life" data-title="Студенческое самоуправление">
+                <img src="career_success.png" alt="Студенческое самоуправление" loading="lazy">
+                <div class="gallery-overlay"><div><p class="text-white/60 text-xs uppercase tracking-wider mb-1">Студ. жизнь</p><p class="text-white font-bold text-lg">Студенческое самоуправление</p></div></div>
+            </div>
+
+            <div class="gallery-item" data-category="study" data-title="Практические занятия">
+                <img src="corporate_practice.png" alt="Практические занятия" loading="lazy">
+                <div class="gallery-overlay"><div><p class="text-white/60 text-xs uppercase tracking-wider mb-1">Учёба</p><p class="text-white font-bold text-lg">Практические занятия</p></div></div>
+            </div>
+
+            <div class="gallery-item lg:row-span-2" data-category="events" data-title="Выпускной 2024">
+                <img src="vipusk2024.jpeg" alt="Выпускной 2024" loading="lazy">
+                <div class="gallery-overlay"><div><p class="text-white/60 text-xs uppercase tracking-wider mb-1">Мероприятия</p><p class="text-white font-bold text-lg">Выпускной 2024</p></div></div>
+            </div>
+
+
+
+            <div class="gallery-item" data-category="life" data-title="Спортивные соревнования">
+                <img src="career_success.png" alt="Спортивные соревнования" loading="lazy">
+                <div class="gallery-overlay"><div><p class="text-white/60 text-xs uppercase tracking-wider mb-1">Студ. жизнь</p><p class="text-white font-bold text-lg">Спортивные соревнования</p></div></div>
+            </div>
+
+            <div class="gallery-item" data-category="study" data-title="Научная конференция">
+                <img src="it_classroom.png" alt="Научная конференция" loading="lazy">
+                <div class="gallery-overlay"><div><p class="text-white/60 text-xs uppercase tracking-wider mb-1">Учёба</p><p class="text-white font-bold text-lg">Научная конференция</p></div></div>
+            </div>
+
+
+
+            <div class="gallery-item" data-category="events" data-title="Культурный фестиваль">
+                <img src="modern_education.png" alt="Культурный фестиваль" loading="lazy">
+                <div class="gallery-overlay"><div><p class="text-white/60 text-xs uppercase tracking-wider mb-1">Мероприятия</p><p class="text-white font-bold text-lg">Культурный фестиваль</p></div></div>
+            </div>
+
+            <div class="gallery-item" data-category="life" data-title="Волонтёрское движение">
+                <img src="career_success.png" alt="Волонтёрское движение" loading="lazy">
+                <div class="gallery-overlay"><div><p class="text-white/60 text-xs uppercase tracking-wider mb-1">Студ. жизнь</p><p class="text-white font-bold text-lg">Волонтёрское движение</p></div></div>
+            </div>
+
+        </div>
+
+        <div id="empty-state" class="hidden text-center py-24">
+            <i class="fa-regular fa-image text-6xl text-gray-300 mb-6 block"></i>
+            <p class="text-xl font-bold text-gray-400">Фотографий в этой категории пока нет</p>
+        </div>
+    </div>
+</main>
+
+<!-- ЛАЙТБОКС -->
+<div id="lightbox" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lb-ctrl" style="position:absolute;top:1.5rem;right:1.5rem" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+    <button id="lb-prev" class="lb-arrow" style="left:1rem" aria-label="Предыдущее"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="flex flex-col items-center gap-4 px-20 text-center">
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption" class="text-white/80 font-semibold text-lg"></p>
+    </div>
+    <button id="lb-next" class="lb-arrow" style="right:1rem" aria-label="Следующее"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+<!-- =========== FOOTER =========== -->
+<footer class="bg-[#0b0c2a] text-white relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute w-[40vw] h-[40vw] bg-[#2a2cc4] rounded-full blur-[160px] opacity-35 -top-1/2 -left-1/4"></div>
+        <div class="absolute w-[30vw] h-[30vw] bg-[#D883FF] rounded-full blur-[140px] opacity-20 -bottom-1/4 -right-1/4"></div>
+        <div class="absolute w-[20vw] h-[20vw] bg-[#FF9F4D] rounded-full blur-[120px] opacity-10 top-1/3 right-1/4"></div>
+    </div>
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 py-16 border-b border-white/10">
+            <div class="lg:col-span-1">
+                <a href="index.html" class="block mb-5"><img src="logo.png" alt="Логотип РУК" class="h-12 w-auto object-contain"></a>
+                <p class="text-white/60 text-sm font-medium leading-relaxed mb-6">АНО ВО «Российский университет кооперации» — ведущий экономический университет России с историей с 1912 года.</p>
+                <div class="flex gap-3">
+                    <a href="https://vk.com/ru.coop" target="_blank" rel="noopener" aria-label="ВКонтакте" class="w-10 h-10 rounded-xl bg-white/8 hover:bg-[#0077FF] border border-white/10 hover:border-[#0077FF] flex items-center justify-center text-white/60 hover:text-white transition-all duration-300"><i class="fa-brands fa-vk text-sm"></i></a>
+                    <a href="https://ok.ru/ruk" target="_blank" rel="noopener" aria-label="Одноклассники" class="w-10 h-10 rounded-xl bg-white/8 hover:bg-[#F7931E] border border-white/10 hover:border-[#F7931E] flex items-center justify-center text-white/60 hover:text-white transition-all duration-300"><i class="fa-brands fa-odnoklassniki text-sm"></i></a>
+                    <a href="#" target="_blank" rel="noopener" aria-label="MAX" class="w-10 h-10 rounded-xl bg-white/8 hover:bg-[#0057FF] border border-white/10 hover:border-[#0057FF] flex items-center justify-center text-white/60 hover:text-white transition-all duration-300"><span style="display:block;width:20px;height:20px;background:url('https://maxicons.ru/icons/Max_logo.svg') center/contain no-repeat;opacity:0.6;"></span></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-white font-black uppercase tracking-widest text-xs mb-6">Разделы сайта</h3>
+                <ul class="space-y-3">
+                    <li><a href="index.html" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Главная страница</a></li>
+                    <li><a href="gallery.html" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Галерея</a></li>
+                    <li><a href="feedback.html" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Обратная связь</a></li>
+                    <li><a href="contacts.html" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Контакты</a></li>
+                    <li><a href="https://ruk.ac.ru/sveden/" target="_blank" rel="noopener" class="text-white/60 hover:text-[#FF9F4D] text-sm font-medium transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-[#FF9F4D]/50"></i>Сведения об организации</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-black uppercase tracking-widest text-xs mb-6">Контакты</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot text-[#FF9F4D] text-sm mt-0.5 flex-shrink-0"></i><span class="text-white/60 text-sm font-medium leading-relaxed">141014, Московская обл.,<br>г. Мытищи, ул. В. Волошиной, д. 12/30</span></li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-[#FF9F4D] text-sm flex-shrink-0"></i><a href="tel:+74951234567" class="text-white/60 hover:text-white text-sm font-medium transition-colors">+7 (495) 123-45-67</a></li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-[#FF9F4D] text-sm flex-shrink-0"></i><a href="mailto:info@ruk.ru" class="text-white/60 hover:text-white text-sm font-medium transition-colors">info@ruk.ru</a></li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-clock text-[#FF9F4D] text-sm flex-shrink-0"></i><span class="text-white/60 text-sm font-medium">Пн–Пт: 09:00–18:00</span></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-black uppercase tracking-widest text-xs mb-6">Официально</h3>
+                <ul class="space-y-3 mb-6">
+                    <li><a href="https://minobrnauki.gov.ru/" target="_blank" rel="noopener" class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group"><i class="fa-solid fa-building-columns text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>Минобрнауки России</a></li>
+                    <li><a href="https://obrnadzor.gov.ru/" target="_blank" rel="noopener" class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group"><i class="fa-solid fa-shield-halved text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>Рособрнадзор</a></li>
+                    <li><a href="https://ruk.ac.ru/sveden/document/" target="_blank" rel="noopener" class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group"><i class="fa-solid fa-file-contract text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>Лицензии и аккредитация</a></li>
+                    <li><a href="#" class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group"><i class="fa-solid fa-lock text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>Политика конфиденциальности</a></li>
+                    <li><a href="#" class="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors group"><i class="fa-solid fa-user-shield text-xs text-[#FF9F4D]/50 group-hover:text-[#FF9F4D] transition-colors"></i>Согласие на обработку данных</a></li>
+                </ul>
+                <div class="bg-[#FF9F4D]/10 border border-[#FF9F4D]/20 rounded-xl p-4">
+                    <p class="text-[#FF9F4D] font-black text-xs uppercase tracking-wider mb-1">Приёмная комиссия</p>
+                    <a href="tel:+74951234569" class="text-white font-bold text-base hover:text-[#FF9F4D] transition-colors">+7 (495) 123-45-69</a>
+                    <p class="text-white/40 text-xs mt-1">Пн–Пт: 09:00–17:00</p>
+                </div>
+            </div>
+        </div>
+        <div class="py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-white/40 text-sm text-center sm:text-left">© 2026 АНО ВО «Российский университет кооперации». Все права защищены.</p>
+            <p class="text-white/30 text-xs text-center">Дизайн-проект веб-сайта РУК — дипломная работа</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // BVI
+    const bviBtn = document.getElementById('bvi-toggle');
+    const bviText = document.getElementById('bvi-text');
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('bvi-mode') === 'true') { htmlEl.classList.add('bvi-active'); if(bviText) bviText.textContent = 'ОБЫЧНАЯ ВЕРСИЯ'; }
+    if (bviBtn) bviBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('bvi-active');
+        const isActive = htmlEl.classList.contains('bvi-active');
+        localStorage.setItem('bvi-mode', isActive);
+        if(bviText) bviText.textContent = isActive ? 'ОБЫЧНАЯ ВЕРСИЯ' : 'ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ';
+    });
+
+    // Mobile menu
+    const mobBtn = document.getElementById('mob-menu-btn');
+    const mobMenu = document.getElementById('mobile-menu');
+    if (mobBtn && mobMenu) {
+        mobBtn.addEventListener('click', () => {
+            const isOpen = !mobMenu.classList.contains('hidden');
+            mobMenu.classList.toggle('hidden');
+            const bars = mobBtn.querySelectorAll('.mob-bar');
+            if (!isOpen) {
+                bars[0].style.transform = 'translateY(0.5rem) rotate(45deg)';
+                bars[1].style.opacity = '0';
+                bars[2].style.transform = 'translateY(-0.5rem) rotate(-45deg)';
+            } else {
+                bars[0].style.transform = '';
+                bars[1].style.opacity = '';
+                bars[2].style.transform = '';
+            }
+        });
+    }
+
+    // Filter
+    const tabs = document.querySelectorAll('.filter-tab');
+    const items = document.querySelectorAll('.gallery-item');
+    const countNum = document.getElementById('count-num');
+    const emptyState = document.getElementById('empty-state');
+    const grid = document.getElementById('gallery-grid');
+
+    function applyFilter(f) {
+        let v = 0;
+        items.forEach(item => {
+            const show = f === 'all' || item.dataset.category === f;
+            item.style.display = show ? '' : 'none';
+            if (show) v++;
+        });
+        countNum.textContent = v;
+        emptyState.classList.toggle('hidden', v > 0);
+        grid.classList.toggle('hidden', v === 0);
+    }
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        applyFilter(tab.dataset.filter);
+    }));
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    let idx = 0, vis = [];
+
+    function open(i) {
+        vis = [...items].filter(el => el.style.display !== 'none');
+        idx = i;
+        update();
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function update() {
+        const it = vis[idx];
+        lbImg.src = it.querySelector('img').src;
+        lbImg.alt = it.dataset.title;
+        lbCap.textContent = it.dataset.title;
+    }
+    items.forEach(item => item.addEventListener('click', () => {
+        const v = [...items].filter(el => el.style.display !== 'none');
+        open(v.indexOf(item));
+    }));
+    function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+    document.getElementById('lightbox-close').addEventListener('click', close);
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+    document.getElementById('lb-prev').addEventListener('click', e => { e.stopPropagation(); idx = (idx - 1 + vis.length) % vis.length; update(); });
+    document.getElementById('lb-next').addEventListener('click', e => { e.stopPropagation(); idx = (idx + 1) % vis.length; update(); });
+    document.addEventListener('keydown', e => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') { idx = (idx - 1 + vis.length) % vis.length; update(); }
+        if (e.key === 'ArrowRight') { idx = (idx + 1) % vis.length; update(); }
+    });
+});
+</script>
+</body>
+</html>
